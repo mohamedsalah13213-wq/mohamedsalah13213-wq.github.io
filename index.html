@@ -293,14 +293,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a class="ci" href="https://www.tiktok.com/@mohamedsalah26443" target="_blank" rel="noopener"><span class="ic" style="background:#000;border:1px solid #444"><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.7 4.1 3.9v3.2a7 7 0 0 1-4-1.3v6.4A6 6 0 1 1 10.6 9v3.3a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg></span><div><small>تيك توك</small><span>tiktok.com/@mohamedsalah26443</span></div></a>
     </div>
   </div>
-  <form id="f">
+  <form id="f" method="POST" action="https://formsubmit.co/mohamed.salah13213@gmail.com" accept-charset="UTF-8">
+    <input type="hidden" name="_next" value="https://mohamedsalah13213-wq.github.io/#sent">
+    <input type="hidden" name="_subject" id="subj" value="طلب تعاون جديد">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <h3 style="font-size:24px">ابعت تفاصيل مشروعك</h3>
     <div class="two">
-      <label>الاسم أو البراند<input id="fn" required autocomplete="name"></label>
-      <label>إيميلك<input id="fe" type="email" required autocomplete="email" dir="ltr"></label>
+      <label>الاسم أو البراند<input id="fn" name="الاسم" required autocomplete="name"></label>
+      <label>إيميلك<input id="fe" name="email" type="email" required autocomplete="email" dir="ltr"></label>
     </div>
-    <label>نوع الخدمة<select id="fs"></select></label>
-    <label>تفاصيل المشروع<textarea id="fm" required placeholder="الفكرة، عدد الفيديوهات، المنصة، والميعاد المطلوب"></textarea></label>
+    <label>نوع الخدمة<select id="fs" name="الخدمة"></select></label>
+    <label>تفاصيل المشروع<textarea id="fm" name="التفاصيل" required placeholder="الفكرة، عدد الفيديوهات، المنصة، والميعاد المطلوب"></textarea></label>
     <button class="btn red" type="submit" id="fb" style="justify-content:center">ابعت الرسالة</button>
     <div id="out"></div>
     <p class="note">الرسالة بتوصل على طول لإيميل mohamed.salah13213@gmail.com، وهرد عليك في أقرب وقت.</p>
@@ -391,27 +396,8 @@ document.getElementById('tot').textContent=fmt(plats.reduce((a,p)=>a+p[1],0));
 const sel=document.getElementById('fs');
 sel.innerHTML=svcs.map(s=>`<option>${s[1]}</option>`).join('');
 const f=document.getElementById('f'),out=document.getElementById('out');
-f.addEventListener('submit',async e=>{
- e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const fb=document.getElementById('fb');
- const msg=`السلام عليكم يا محمد،\n\nأنا ${v('fn')} (${v('fe')})\nالخدمة: ${v('fs')}\n\n${v('fm')}`;
- fb.disabled=true;fb.textContent='جاري الإرسال...';out.innerHTML='';
- try{
-  const r=await fetch('https://formsubmit.co/ajax/mohamed.salah13213@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'الاسم':v('fn'),email:v('fe'),'الخدمة':v('fs'),'التفاصيل':v('fm'),_subject:'طلب تعاون جديد: '+v('fs'),_template:'table',_captcha:'false'})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==='false'||j.success===false)throw 0;
-  out.textContent='وصلت رسالتك! شكراً يا '+v('fn')+'، هرد عليك قريب.';out.classList.add('on');f.reset();fb.textContent='اتبعتت ✓';
- }catch(err){
-  out.textContent='معرفناش نبعت الرسالة دلوقتي. انسخها وابعتها على الإيميل:\n\n'+msg;
-  const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:12px';
-  const cp=document.createElement('button');cp.type='button';cp.className='btn';cp.textContent='انسخ الرسالة';
-  cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);cp.textContent='اتنسخت ✓'}catch(x){cp.textContent='انسخها يدوياً من فوق'}};
-  const ml=document.createElement('a');ml.className='btn red';ml.href='mailto:mohamed.salah13213@gmail.com?subject='+encodeURIComponent('طلب تعاون: '+v('fs'))+'&body='+encodeURIComponent(msg);ml.textContent='افتحها في الإيميل';
-  row.append(cp,ml);out.append(row);out.classList.add('on');fb.textContent='ابعت الرسالة';
- }
- fb.disabled=false;
-});
+if(location.hash==='#sent'){out.textContent='وصلت رسالتك! شكراً ليك، هرد عليك في أقرب وقت.';out.classList.add('on');setTimeout(()=>document.getElementById('contact').scrollIntoView(),300);}
+f.addEventListener('submit',()=>{const fb=document.getElementById('fb');fb.textContent='جاري الإرسال...';document.getElementById('subj').value='طلب تعاون جديد: '+document.getElementById('fs').value;});
 
 const s=document.getElementById('sv');
 const draw=()=>{
