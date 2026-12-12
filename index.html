@@ -205,8 +205,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a class="btn" href="#services">خدمات المونتاج والتعاون</a>
     </div>
     <div class="mini">
-      <div><b>888</b>مشترك على يوتيوب</div>
-      <div><b>+56 ألف</b>مشاهدة</div>
+      <div><b>900</b>مشترك على يوتيوب</div>
+      <div><b>+58 ألف</b>مشاهدة</div>
       <div><b>98</b>فيديو منشور</div>
     </div>
   </div>
@@ -226,13 +226,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="stats band"><div class="wrap sgrid">
   <div>
     <h2>قناة بتكبر كل يوم</h2>
-    <p class="lead">أرقام القناة النهارده، وأداء آخر 30 يوم.</p>
+    <p class="lead">أرقام القناة النهارده، وأداء آخر 28 يوم.</p>
     <div class="nums" id="nums"></div>
   </div>
   <div class="chart">
-    <h3>المشاهدات زادت 2,676 في آخر 30 يوم</h3>
-    <p>إجمالي مشاهدات القناة يومياً، من 4 نوفمبر إلى 4 ديسمبر 2026</p>
-    <div class="fig"><svg id="sv" role="img" aria-label="منحنى إجمالي المشاهدات خلال آخر 30 يوم"></svg></div>
+    <h3>المشاهدات زادت 4,751 في آخر 28 يوم</h3>
+    <p>إجمالي مشاهدات القناة يومياً، من 13 نوفمبر إلى 10 ديسمبر 2026</p>
+    <div class="fig"><svg id="sv" role="img" aria-label="منحنى إجمالي المشاهدات خلال آخر 28 يوم"></svg></div>
   </div>
 </div></section>
 
@@ -319,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <script>
 {
-const views=[53602,53613,53618,53627,53677,53686,53718,53732,53744,53767,53793,53805,53851,53890,53913,54376,54393,54412,54494,54507,55150,55387,55622,55674,55743,55812,55866,55909,55996,56029,56278];
+const views=[53760,53776,53836,53861,54285,54345,54361,54432,54463,54494,55108,55447,55594,55654,55725,55792,55848,55890,55982,56013,56301,56426,57283,57448,57551,58415,58471,58505];
 const fmt=n=>n.toLocaleString('en-US');
 const ic={
  grow:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
@@ -340,8 +340,8 @@ const ic={
 const svg=(k,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
 
 document.getElementById('nums').innerHTML=[
- ['888','مشترك على يوتيوب','+28 في 30 يوم'],
- [fmt(56278),'إجمالي المشاهدات','+'+fmt(56278-53602)+' في 30 يوم'],
+ ['900','مشترك على يوتيوب','+28 في 30 يوم'],
+ [fmt(views[views.length-1]),'إجمالي المشاهدات','+4,751 في 28 يوم'],
  ['98','فيديو على القناة','+14 في 30 يوم'],
  ['2016','سنة إنشاء القناة','']
 ].map(([b,s,e])=>`<div class="num"><b>${b}</b><small>${s}</small>${e?`<br><em>${e}</em>`:''}</div>`).join('');
@@ -388,7 +388,7 @@ document.getElementById('vals').innerHTML=[
  ['check','واضح وملتزم','مطلوب متفق عليه، مواعيد واضحة، وتواصل سهل.']
 ].map(([k,t,d])=>`<div class="val">${svg(k,22)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
-const plats=[['لينكدإن',1519],['يوتيوب',888],['تيك توك',205]];
+const plats=[['لينكدإن',1519],['يوتيوب',900],['تيك توك',205]];
 const mx=Math.max(...plats.map(p=>p[1]));
 document.getElementById('bars').innerHTML=plats.map(([n,v])=>`<div class="row"><span>${n}</span><div class="b"><span style="width:${v/mx*100}%"></span></div><b>${fmt(v)}</b></div>`).join('');
 document.getElementById('tot').textContent=fmt(plats.reduce((a,p)=>a+p[1],0));
@@ -403,19 +403,19 @@ const s=document.getElementById('sv');
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const L=12,R=W<520?58:70,T=34,B=30;
- const lo=53500,hi=56500;
+ const lo=53500,hi=59000;
  const x=i=>L+(W-L-R)*(i/(views.length-1));
  const y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
  const pts=views.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`);
- const grid=[54000,55000,56000].map(g=>`<line x1="${L}" x2="${W-R+6}" y1="${y(g)}" y2="${y(g)}" stroke="#ffffff1a"/><text x="${W-R+12}" y="${y(g)+4}">${W<520?g/1000+'k':fmt(g)}</text>`).join('');
+ const grid=[54000,56000,58000].map(g=>`<line x1="${L}" x2="${W-R+6}" y1="${y(g)}" y2="${y(g)}" stroke="#ffffff1a"/><text x="${W-R+12}" y="${y(g)+4}">${W<520?g/1000+'k':fmt(g)}</text>`).join('');
  const last=views.length-1;
  s.innerHTML=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff1f2d" stop-opacity=".55"/><stop offset="1" stop-color="#ff1f2d" stop-opacity="0"/></linearGradient></defs>${grid}
  <path d="M${x(0)},${H-B} L${pts.join(' L')} L${x(last)},${H-B}Z" fill="url(#gr)"/>
  <polyline points="${pts.join(' ')}" fill="none" stroke="#ff1f2d" stroke-width="3" stroke-linejoin="round"/>
  <circle cx="${x(last)}" cy="${y(views[last])}" r="6" fill="#fff" stroke="#ff1f2d" stroke-width="3"/>
  <text x="${x(last)-10}" y="${y(views[last])-14}" text-anchor="end" style="fill:#fff;font-weight:700;font-size:15px">${fmt(views[last])}</text>
- <text x="${L}" y="${H-8}" text-anchor="start" direction="ltr">${W<520?'4 Nov':'4 نوفمبر'}</text>
- <text x="${x(last)}" y="${H-8}" text-anchor="end">${W<520?'4 Dec':'4 ديسمبر'}</text>`;
+ <text x="${L}" y="${H-8}" text-anchor="start" direction="ltr">${W<520?'13 Nov':'13 نوفمبر'}</text>
+ <text x="${x(last)}" y="${H-8}" text-anchor="end">${W<520?'10 Dec':'10 ديسمبر'}</text>`;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
