@@ -388,7 +388,7 @@ document.getElementById('vals').innerHTML=[
  ['check','واضح وملتزم','مطلوب متفق عليه، مواعيد واضحة، وتواصل سهل.']
 ].map(([k,t,d])=>`<div class="val">${svg(k,22)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
-const plats=[['لينكدإن',1519],['يوتيوب',914],['تيك توك',205]];
+const plats=[['لينكدإن',1519],['يوتيوب',914],['تيك توك',212]];
 const mx=Math.max(...plats.map(p=>p[1]));
 document.getElementById('bars').innerHTML=plats.map(([n,v])=>`<div class="row"><span>${n}</span><div class="b"><span style="width:${v/mx*100}%"></span></div><b>${fmt(v)}</b></div>`).join('');
 document.getElementById('tot').textContent=fmt(plats.reduce((a,p)=>a+p[1],0));
